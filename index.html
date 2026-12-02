@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0B0D">
 <meta name="description" content="MoD Creative Gaming. Uma agência criativa especializada em games.">
+<link rel="canonical" href="https://modcreative.cc/">
+<link rel="alternate" hreflang="pt-BR" href="https://modcreative.cc/">
+<link rel="alternate" hreflang="en" href="https://modcreative.cc/en/">
+<link rel="alternate" hreflang="x-default" href="https://modcreative.cc/">
 <title>MoD Creative Gaming</title>
 <link rel="icon" type="image/svg+xml" href="./assets/mod-symbol.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -210,13 +214,34 @@ body{padding-top:var(--header-height)}
   .footer-copy{grid-area:1/1;position:relative;z-index:2;min-height:clamp(340px,93vw,480px)}
 }
 @media(prefers-reduced-motion:reduce){.footer-image .footer-code-art{display:none}}
+
+/* V27: language switch, same header hierarchy on mobile and desktop. */
+.site-nav{display:flex;align-items:center;gap:clamp(18px,2.8vw,42px)}
+.lang-switch{display:flex;align-items:center;gap:8px;white-space:nowrap;font:500 14px/1 var(--body);letter-spacing:.02em}
+.lang-switch a{position:relative;display:inline-block;padding:12px 1px;color:#99959f;transition:color .2s ease}
+.lang-switch a[aria-current="page"]{color:var(--cream);font-weight:600}
+.lang-switch .lang-sep{color:#655f6c;font-weight:400;user-select:none}
+.lang-switch a::after{content:'';position:absolute;bottom:5px;height:2px;left:0;right:0;background:var(--purple);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.lang-switch a:hover,.lang-switch a:focus-visible{color:var(--green)}
+.lang-switch a:hover::after,.lang-switch a:focus-visible::after{transform:scaleX(1)}
+@media(max-width:680px){.site-header .header-inner{gap:12px}.site-nav{gap:clamp(12px,3.2vw,20px)}.lang-switch{gap:5px;font-size:13px}.lang-switch a{padding:10px 1px}}
+@media(max-width:360px){.site-header .brand img{width:116px}.site-header.is-compact .brand img{width:104px}.site-nav{gap:12px}.lang-switch{font-size:12px}.contact-link{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.lang-switch a,.lang-switch a::after{transition:none}}
+/* English titles are slightly longer: responsive typesetting without changing the design system. */
+html[lang="en"] .hero h1{font-size:clamp(59px,8.5vw,142px)}
+html[lang="en"] .purpose h2{font-size:clamp(36px,4.65vw,78px)}
+html[lang="en"] .positioning h2{font-size:clamp(35px,4.4vw,70px)}
+html[lang="en"] .service-name{overflow-wrap:normal}
+@media(max-width:680px){html[lang="en"] .hero h1{font-size:clamp(40px,9.7vw,65px)}html[lang="en"] .purpose h2{font-size:clamp(34px,8.2vw,55px)}html[lang="en"] .positioning h2{font-size:clamp(34px,8vw,52px)}html[lang="en"] .footer h2{font-size:clamp(26px,7.7vw,48px)}html[lang="en"] .players-ready .founder-bio{font-size:clamp(13px,3.7vw,16px);line-height:1.42;padding:clamp(13px,4vw,24px)}}
+@media(max-width:360px){html[lang="en"] .hero h1{font-size:clamp(34px,9.2vw,42px)}html[lang="en"] .footer h2{font-size:clamp(25px,7.2vw,33px)}}
+
 </style>
 </head>
 <body id="inicio">
 <a href="#conteudo" class="skip">Pular para o conteúdo</a>
 <header class="site-header"><div class="header-inner shell">
 <a href="#inicio" class="brand" aria-label="MoD Creative Gaming, início"><img src="./assets/mod-logo-cream.svg" width="239" height="67" alt="MoD Creative Gaming"></a>
-<nav aria-label="Navegação principal"><a href="#contato" class="contact-link">Contato</a></nav>
+<nav class="site-nav" aria-label="Navegação principal"><div class="lang-switch" role="group" aria-label="Selecionar idioma"><a href="./" lang="pt-BR" aria-current="page" aria-label="Português, idioma atual">PT</a><span class="lang-sep" aria-hidden="true">/</span><a href="./en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a></div><a href="#contato" class="contact-link">Contato</a></nav>
 </div></header>
 <main id="conteudo">
 <section class="hero" aria-labelledby="hero-title">
