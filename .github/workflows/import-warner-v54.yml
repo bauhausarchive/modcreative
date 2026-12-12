@@ -1,0 +1,29 @@
+name: Import Warner V5.4
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-warner-v54.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transfer and verify presentation
+        env:
+          PACKAGE_URL: "https://sdmntprbrazilsouth.oaiusercontent.com/files/00000000-51f0-820e-8b5d-cb6ac71e66be/raw?se=2026-12-12T14%3A03%3A49Z&sp=r&sv=2026-06-06&sr=b&scid=3b4c18ca-d92e-5d3c-b53e-13edcbb1f095&skoid=9fcafdab-1a9a-48a1-833e-6f0dce81fc66&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-12T11%3A48%3A48Z&ske=2026-12-13T11%3A48%3A48Z&sks=b&skv=2026-06-06&sig=WZ3EM58QJv6OtugSJOYRy%2BN5KUfiLTendk1tJrcoh5Q%3D"
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 2 "$PACKAGE_URL" -o "$RUNNER_TEMP/warner.zip"
+          echo "87f55395792da9583e5a7de2c06d8b53345566aa099e3a2377658e59ea76a082  $RUNNER_TEMP/warner.zip" | sha256sum -c -
+          unzip -q -o "$RUNNER_TEMP/warner.zip" -d "$RUNNER_TEMP/warner"
+          test -f "$RUNNER_TEMP/warner/warner-v5/index.html"
+          mkdir -p warner-v5
+          cp -a "$RUNNER_TEMP/warner/warner-v5/." warner-v5/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add warner-v5
+          git commit -m "Publish MoD Warner V5.4"
+          git push origin HEAD:main
