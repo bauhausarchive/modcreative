@@ -1,0 +1,11 @@
+MoD × Warner Bros. — V5.1
+
+Abra index.html no Chrome ou Safari. Extraia toda a pasta antes de abrir. Não mova o index.html sozinho: os arquivos slides.js, motion.js e assets fazem parte do player.
+
+Teclado: ← → para navegar, G para todos os slides, F para tela cheia. No celular, deslize horizontalmente.
+
+A apresentação é baseada nos 46 slides do Google Slides aprovado, reunidos em 45 telas; todos os textos nativos foram convertidos em elementos SVG text com Archivo Black e Outfit, preservando posições, pesos, cores e fontes clicáveis. Fotografias, logos, prints de imprensa, case boards já rasterizados no original e arte generativa são mídias, não textos diagramados. As fontes web são carregadas do Google Fonts; em modo offline, instale Archivo Black e Outfit no sistema antes de abrir.
+
+No slide 19 foi mantida a composição já corrigida na V4. O slide 07 tem contagem progressiva dos quatro indicadores. Os nove HTMLs foram incorporados sem interação por mouse/toque e os GIFs sem substituto foram mantidos na qualidade original. Caso a animação não carregue, permanece o quadro original do Google Slides. As fotos dos boards substituem as correspondentes no layout; a foto extra do expositor de blocos está em assets/board-09.png, sem criar um slide novo.
+
+Os links de vídeo do YouTube exigem conexão e as permissões do navegador. V5.1: slide 06 com gráfico e números animados; 12 com composição V4; 13 com fundo preto igual; 20 com bios em +; 22 com acordeão de serviços; desafio com fundo roxo desde o primeiro quadro; mapa com hover e links originais da V3. A versão é um pacote local pronto para publicar; a versão V4 no GitHub não foi alterada.
