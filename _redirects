@@ -1,0 +1,4 @@
+# Stable Warner presentation URL; assets remain in the existing version directory.
+/warner /warner/ 302
+/warner/ /warner-v5/index.html 200
+/warner/* /warner-v5/:splat 200
